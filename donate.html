@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FundChain - Donate</title>
+    <style>
+        /* General Styles */
+        :root {
+            --primary: #2c3e50; /* Deep Navy Blue */
+            --secondary: #f5f5f5; /* Soft Gray */
+            --accent: #d4af37; /* Gold */
+            --dark: #333333; /* Dark Gray */
+            --light: #ffffff; /* White */
+            --text: #000000; /* Dark Gray */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--secondary);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+        }
+
+        .btn-accent:hover {
+            background-color: #003cff;
+        }
+
+        /* Donate Section */
+        .donate-section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: rgba(255, 255, 255, 0.727);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            height: 200px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .project-content p {
+            margin-bottom: 1rem;
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 1rem;
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            height: 10px;
+            border-radius: 10px;
+            background-color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.66);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                margin-top: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .donate-section {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-cube logo-icon"></i> Fund<span>Chain</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#how-it-works">How It Works</a></li>
+                    <li><a href="index.html#projects">Projects</a></li>
+                    <li><a href="donate.html">Donate</a></li>
+                    <li><a href="lend.html">Lend</a></li>
+                    <li><a href="index.html#contact-us">Contact Us</a></li>
+                </ul>
+            </nav>
+            <button class="btn">Connect Wallet</button>
+        </div>
+    </header>
+
+    <!-- Donate Section -->
+    <section class="donate-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Donate for Social Impact</h2>
+            </div>
+            <div class="project-grid">
+                <!-- Example Project 1 -->
+                <div class="project-card">
+                    <div class="project-image" style="background-image: url('https://via.placeholder.com/300x200');"></div>
+                    <div class="project-content">
+                        <h3>Clean Water Initiative</h3>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> East Africa</span>
+                            <span><i class="fas fa-calendar"></i> Ends in 30 days</span>
+                        </div>
+                        <p>Providing clean drinking water to rural communities through sustainable well construction and water purification systems.</p>
+                        <div class="progress-container">
+                            <div class="progress-bar" style="width: 75%"></div>
+                        </div>
+                        <div class="project-meta">
+                            <span><b>$75,000</b> raised of $100,000</span>
+                            <span><b>324</b> donors</span>
+                        </div>
+                        <button onclick="window.location.href='file:///C:/Users/rdhan/OneDrive/Desktop/blockchain%20social%20impact/donation2.html'"class="btn">Donate Now</button>
+                    </div>
+                </div>
+
+                <!-- Example Project 2 -->
+                <div class="project-card">
+                    <div class="project-image" style="background-image: url('https://via.placeholder.com/300x200');"></div>
+                    <div class="project-content">
+                        <h3>Renewable Energy Access</h3>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> South Asia</span>
+                            <span><i class="fas fa-calendar"></i> Ends in 45 days</span>
+                        </div>
+                        <p>Deploying solar power systems to remote villages, reducing reliance on fossil fuels and providing electricity for homes and schools.</p>
+                        <div class="progress-container">
+                            <div class="progress-bar" style="width: 60%"></div>
+                        </div>
+                        <div class="project-meta">
+                            <span><b>$120,000</b> raised of $200,000</span>
+                            <span><b>512</b> donors</span>
+                        </div>
+                        <button onclick="window.location.href='file:///C:/Users/rdhan/OneDrive/Desktop/blockchain%20social%20impact/donation2.html'"class="btn">Donate Now</button>
+                    </div>
+                </div>
+
+                <!-- Example Project 3 -->
+                <div class="project-card">
+                    <div class="project-image" style="background-image: url('https://via.placeholder.com/300x200');"></div>
+                    <div class="project-content">
+                        <h3>Digital Education for All</h3>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Global</span>
+                            <span><i class="fas fa-calendar"></i> Ends in 60 days</span>
+                        </div>
+                        <p>Creating digital learning environments with laptops and internet connectivity for underprivileged students worldwide.</p>
+                        <div class="progress-container">
+                            <div class="progress-bar" style="width: 40%"></div>
+                        </div>
+                        <div class="project-meta">
+                            <span><b>$80,000</b> raised of $200,000</span>
+                            <span><b>267</b> donors</span>
+                        </div>
+                        <button onclick="window.location.href='file:///C:/Users/rdhan/OneDrive/Desktop/blockchain%20social%20impact/donation2.html'"class="btn">Donate Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-column">
+                <h3>About FundChain</h3>
+                <p>FundChain leverages blockchain technology to create transparent, accountable, and impactful social initiatives.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#how-it-works">How It Works</a></li>
+                    <li><a href="index.html#projects">Investment</a></li>
+                    <li><a href="donate.html">Donate</a></li>
+                    <li><a href="lend.html">Lend</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li>Email: info@fundchain.org</li>
+                    <li>Phone: +1 (123) 456-7890</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 FundChain. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const donateButtons = document.querySelectorAll('.btn-accent');
+            donateButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const projectTitle = button.closest('.project-card').querySelector('h3').textContent;
+                    alert(`You are donating to: ${projectTitle}`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+    
